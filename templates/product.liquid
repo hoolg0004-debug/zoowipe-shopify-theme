@@ -1,0 +1,29 @@
+<h1>{{ product.title }}</h1>
+
+<div>
+  {% if product.featured_image %}
+    <img src="{{ product.featured_image | img_url: '500x500' }}" alt="{{ product.title }}" style="max-width: 100%;">
+  {% else %}
+    <div style="background: #f0fdf4; padding: 50px; text-align: center; border-radius: 10px;">
+      <div style="font-size: 100px;">🧤</div>
+      <p>ZooWipe Handschuhe</p>
+    </div>
+  {% endif %}
+</div>
+
+<div>
+  <p><strong>Preis: {{ product.price | money }}€</strong></p>
+  
+  <form action="/cart/add" method="post">
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <input type="number" name="quantity" value="1" min="1">
+    <button type="submit" class="btn">In den Warenkorb</button>
+  </form>
+</div>
+
+{% if product.description %}
+  <div>
+    <h3>Beschreibung</h3>
+    {{ product.description }}
+  </div>
+{% endif %}
